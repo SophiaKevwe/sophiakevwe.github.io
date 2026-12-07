@@ -1,297 +1,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOPHIA UMUKORO</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <script src="scripts/main.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oghenekevwe Sophia Umukoro | ePortfolio</title>
+<meta name="description" content="ePortfolio of Oghenekevwe Sophia Umukoro: data science, machine learning, and analytics projects.">
+<style>
+  :root {
+    --plum: #8b3b5e;
+    --plum-dark: #5e2440;
+    --ink: #1b1520;
+    --paper: #faf7f4;
+    --muted: #6d6470;
+    --line: #e7e0e4;
+    --accent: #e8b04b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+  a { color: var(--plum); }
+  img { max-width: 100%; display: block; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 6vw; background: rgba(250, 247, 244, 0.92);
+    backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .logo { font-weight: 800; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--ink); font-size: 0.92rem; }
+  nav a:hover { color: var(--plum); }
+
+  .hero { padding: 110px 6vw 90px; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+  .hero::after {
+    content: ""; position: absolute; right: -80px; top: -80px;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, var(--plum) 0%, transparent 70%); opacity: 0.7;
+  }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; color: var(--accent); }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: 1; margin: 18px 0 22px; font-weight: 900; max-width: 14ch; }
+  .hero h1 span { color: var(--accent); }
+  .hero p.lede { max-width: 60ch; font-size: 1.1rem; opacity: 0.9; }
+  .hero .cta-row { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 2px solid var(--accent); color: var(--accent); }
+  .btn.solid { background: var(--accent); color: var(--ink); }
+  .btn:hover { transform: translateY(-2px); }
+
+  .typed-line { font-size: 1.3rem; margin-top: 14px; color: var(--accent); min-height: 2em; }
+  .cursor { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); border-bottom: 1px solid var(--line); background: #fff; }
+  .stat { padding: 28px 6vw; border-right: 1px solid var(--line); }
+  .stat strong { display: block; font-size: 2rem; color: var(--plum); font-weight: 800; }
+  .stat span { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  section { padding: 90px 6vw; }
+  section h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.05; margin-bottom: 14px; }
+  .section-intro { color: var(--muted); max-width: 62ch; margin-bottom: 48px; }
+  .alt { background: #fff; }
+
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 50px; align-items: start; }
+  .about-grid p { font-size: 1.08rem; margin-bottom: 18px; }
+  .pull-quote { border-left: 4px solid var(--plum); padding: 18px 24px; font-size: 1.25rem; font-style: italic; color: var(--plum-dark); background: #fff; border-radius: 0 12px 12px 0; }
+
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; margin-bottom: 38px; cursor: pointer; }
+  .tl-item::before { content: ""; position: absolute; left: -30px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--plum); border: 3px solid var(--paper); }
+  .tl-date { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .tl-item h3 { font-size: 1.2rem; margin: 4px 0; }
+  .tl-item .org { color: var(--plum); font-weight: 600; }
+  .tl-item .tl-body { max-height: 0; overflow: hidden; transition: max-height .5s ease; }
+  .tl-item.open .tl-body { max-height: 600px; }
+  .tl-item .tl-body p { color: var(--muted); margin-top: 10px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(94,36,64,0.12); }
+  .card .icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+  .card ul { margin-left: 18px; }
+
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+  .filters button { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; }
+  .filters button.active, .filters button:hover { background: var(--ink); color: var(--paper); }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 26px; }
+  .project { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; cursor: pointer; }
+  .project:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,0.08); }
+  .project.hidden { display: none; }
+  .placeholder { height: 180px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--plum), var(--ink)); color: var(--paper); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; text-align: center; padding: 10px; }
+  .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; background: #f3e9ef; color: var(--plum-dark); padding: 4px 10px; border-radius: 999px; }
+  .project h3 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 10px; }
+  .project p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+  .project .label { font-weight: 700; color: var(--ink); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .project .gained { background: #faf5f8; border-left: 3px solid var(--plum); padding: 10px 12px; border-radius: 0 8px 8px 0; }
+  .project .links { margin-top: auto; padding-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .project .links a { font-weight: 600; font-size: 0.9rem; }
+
+  .modal { position: fixed; inset: 0; background: rgba(10, 6, 12, 0.7); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+  .modal.open { display: flex; }
+  .modal-box { position: relative; background: #fff; border-radius: 18px; max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; animation: pop .25s ease; }
+  .modal-box .project { box-shadow: none; border: none; cursor: default; }
+  .modal-box .project:hover { transform: none; box-shadow: none; }
+  .modal-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--ink); color: var(--paper); font-size: 1.5rem; cursor: pointer; }
+  @keyframes pop { from { transform: scale(.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  body.no-scroll { overflow: hidden; }
+
+  .reflection { background: var(--plum-dark); color: var(--paper); }
+  .reflection h2 { color: var(--accent); }
+  .reflection .section-intro { color: #e7d6de; }
+  .reflect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .reflect-card { border-top: 3px solid var(--accent); padding-top: 18px; }
+  .reflect-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+  .reflect-card p { color: #efe4ea; font-size: 0.95rem; }
+
+  .artifact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .artifact { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .artifact .media { height: 170px; background: #f3e9ef; display: flex; align-items: center; justify-content: center; color: var(--plum-dark); font-size: 0.85rem; text-align: center; padding: 12px; }
+  .artifact .info { padding: 18px 20px; }
+  .artifact h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .artifact p { color: var(--muted); font-size: 0.9rem; }
+  .artifact a { font-weight: 600; font-size: 0.9rem; }
+
+  .contact { text-align: left; }
+  .contact-grid { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+  .contact-grid a { padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; }
+  .contact-grid a:hover { background: var(--plum); }
+
+  footer { padding: 28px 6vw; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); text-align: center; }
+
+  #theme-toggle { border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 1rem; }
+
+  /* Scroll reveal */
+  .reveal { transition: opacity .7s ease, transform .7s ease; }
+  .reveal:not(.in) { opacity: 0; transform: translateY(24px); }
+
+  /* Dark mode */
+  body.dark { --paper: #14101a; --ink: #f3eef5; --muted: #b3a8b8; --line: #2e2634; --plum-dark: #e7c6d6; }
+  body.dark .hero { background: #0c0910; }
+  body.dark .alt, body.dark .stats, body.dark .card, body.dark .project, body.dark .artifact, body.dark .pull-quote, body.dark .modal-box { background: #1d1724; }
+  body.dark nav { background: rgba(20, 16, 26, 0.92); }
+  body.dark .project .gained { background: #261d2c; }
+  body.dark .tag { background: #2e2134; color: #e7c6d6; }
+  body.dark .artifact .media { background: #2e2134; }
+  body.dark .placeholder { background: linear-gradient(135deg, var(--plum), #0c0910); }
+  body.dark .reflection { background: #2a1426; }
+  body.dark .contact-grid a { background: #f3eef5; color: #14101a; }
+
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); }
+    nav ul { gap: 14px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-title">SOPHIA UMUKORO'S PORTFOLIO</div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#resume">Resume</a></li>
-                <li><a href="#work-experience">Work Experience</a></li>
-                <li><a href="#contact">Info</a></li>
-            </ul>
-        </nav>
-        <a href="mailto:oghenekes73@gmail.com" class="contact-btn">Let's Connect</a>
-    </header>
 
-    
+<nav>
+  <a href="#home" class="logo">SOPHIA UMUKORO</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education & Service</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#artifacts">Artifacts</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+</nav>
 
-   <section id="home">
-       <div class="home-content p">
-           <p>
-               As a <strong><span style="color: #8b3b5e;">DATA SCIENTIST</span></strong> and <strong><span style="color: #8b3b5e;">ANALYST</span></strong>, I am passionate about transforming raw data into actionable insights that drive informed decision-making and propel business and technology forward. Building on a solid background in Data Science and Analytics, I apply sophisticated methods in Machine Learning, NLP, and Clustering, alongside skills in Python programming, SQL database management, and data visualization with tools like Power BI, to display patterns and predictions that matter. I am continuously learning and evolving, currently deepening my expertise through a Master's degree in Computer Science (Machine Learning). My work reflects a commitment to excellence, supported by a track record of successful projects that showcase my ability to solve problems and communicate insights effectively. Explore my portfolio to see how I apply data science to real-world challenges, and feel free to connect with me to discuss the future of technology using data.
-           </p>
-       </div>
-       <div class="resume-content">
-           <a href="https://drive.google.com/file/d/1GE3t4xCkZHhjfuV0b3xDpz0PwPgPbf5u/view?usp=sharing" class="resume-btn">View Resume</a>
-           <p>You can also view or download my resume by clicking the button above.</p>
-       </div>
-   </section>
-    
-    
-    
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="filter-container">
-            <label for="skill-filter">Filter by Skill:</label>
-            <select id="skill-select">
-                <option value="all">View All</option>
-                <option value="python">Python</option>
-                <option value="excel">Excel</option>
-                <option value="sql">SQL</option>
-                <option value="data-visualization">Data Visualization</option>
-                <option value="data-cleaning">Data Cleaning</option>
-                <option value="ai">AI/Machine Learning</option>
-                <option value="chatbot">Chatbot</option>
-                <option value="nlp">NLP</option>
-            </select>
+<header class="hero" id="home">
+  <div class="eyebrow">ePortfolio · Data Science · Machine Learning · Analytics</div>
+  <h1>Turning messy data into <span>decisions that matter.</span></h1>
+  <div class="typed-line"><span id="typed-word"></span><span class="cursor">|</span></div>
+  <p class="lede">I'm Oghenekevwe Sophia Umukoro. I work across data analysis, machine learning, and program reporting, and I care about building tools people can actually use. This portfolio shows what I've built, what I've learned, and where I'm headed.</p>
+  <div class="cta-row">
+    <a href="#projects" class="btn solid">See my projects</a>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong>3+</strong><span>Years in data work</span></div>
+  <div class="stat"><strong>2</strong><span>Health programs supported</span></div>
+  <div class="stat"><strong>7</strong><span>Projects</span></div>
+  <div class="stat"><strong>2</strong><span>Live ML apps</span></div>
+</div>
+
+<section id="about">
+  <h2>About me</h2>
+  <p class="section-intro">Who I am, and why I do this work.</p>
+  <div class="about-grid">
+    <div>
+      <p>I started in computer science because I wanted to understand how systems make decisions. Over time that curiosity turned into a focus on data: cleaning it, questioning it, modeling it, and turning it into something a decision-maker can act on.</p>
+      <p>My work has taken me from academic research on job-matching algorithms, to predictive models for insurance and credit risk, to health-program data in Nigeria where the stakes are real and the data is imperfect. That combination has shaped how I think: accuracy matters, but so does who the answer is for.</p>
+      <p>I'm currently pursuing a Master of Engineering in Applied Data Science at the University of Victoria, building toward a career as a data scientist who can both write the code and explain the result to the people who need it.</p>
+    </div>
+    <div class="pull-quote">
+      "Data is only useful when it changes what someone decides. My job is to make that change easier to see."
+    </div>
+  </div>
+</section>
+
+<section id="education" class="alt">
+  <h2>Education & service</h2>
+  <p class="section-intro">Formal learning, volunteer work, and the community around my work.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>Master of Engineering, Applied Data Science</h3>
+      <p>University of Victoria (UVic), 2026 – present. Focus on applied machine learning, data engineering, and building data products.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>B.Sc. Computer Science (First Class Honours)</h3>
+      <p>Covenant University, 2020 – 2024. Undergraduate thesis: an NLP job-match and skill-gap platform built on 35,000+ résumés, reporting a 19% matching accuracy improvement.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💼</div>
+      <h3>Work-Study: Administrative Assistant</h3>
+      <p>Physics Department, Covenant University, October – December 2022. Supported day-to-day administrative operations for the department.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Volunteer: Health Program Events & Logistics</h3>
+      <ul>
+        <li><strong>Nigeria Joint Annual Review (JAR), 2025:</strong> As part of the team at SCIDaR supporting the hosting and planning of this national health accountability review, I coordinated guest logistics and event setup. I also led data analysis and slide development for the MAMI program presentation, showcasing its progress, achievements, and impact to government and development partners. I also contributed to presentations for several other health development agencies.</li>
+        <li><strong>China–Nigeria High-Level Public Health Symposium, March 2026:</strong> Provided logistical support for this high-level event bringing together Nigerian and Chinese delegates, including venue arrangements, guest movement, and documentation of proceedings.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>Intern Spotlight of the Month (August 2023)</h3>
+      <p>National Centre of Artificial Intelligence and Robotics (NCAIR), NITDA. Recognized as the top intern for the month.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Employment history</h2>
+  <p class="section-intro">Where I've worked and what I delivered. Click a role to see more.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">Feb 2025 – Aug 2026</div>
+      <h3>Program Data Analyst</h3>
+      <div class="org">Solina Centre for International Development and Research (SCIDaR)</div>
+      <div class="tl-body">
+        <p>Managed program data and reporting for health programs including MAMII (Maternal and Neonatal Mortality Reduction Innovation Initiative) and HOPE-PHC. Coordinated with government and development-sector partners, built dashboards, and developed a maternal mortality high-risk prediction model presented to stakeholders. Planned and ran health events, including preparing presentations and handling logistics.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Mar – Aug 2023</div>
+      <h3>Data Science Intern</h3>
+      <div class="org">National Centre of Artificial Intelligence and Robotics (NCAIR), NITDA</div>
+      <div class="tl-body">
+        <p>Built predictive models above 80% accuracy for credit risk and insurance claims, worked on speech-to-text NLP on Coral TPU edge AI, and facilitated data science training.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <h2>Projects</h2>
+  <p class="section-intro">Industry and academic work. Filter by skill, and click a project to see the full details.</p>
+
+  <div class="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="python">Python</button>
+    <button data-filter="ml">Machine Learning</button>
+    <button data-filter="nlp">NLP</button>
+    <button data-filter="sql">SQL</button>
+    <button data-filter="viz">Data Visualization</button>
+    <button data-filter="excel">Excel</button>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project" data-skills="python ml nlp sql viz">
+      <div class="placeholder">Screenshot: Job-Match Platform (Images/project1.png)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">ML</span><span class="tag">SQL</span></div>
+        <h3>AI-Powered Job-Match and Skill Gap Analysis Platform</h3>
+        <p><span class="label">Objective:</span> Help job seekers and employers match candidates to roles and identify skill gaps using AI.</p>
+        <p><span class="label">What I did:</span> Text classification with LinearSVC, Doc2Vec document embeddings, tokenization, feature extraction, and a job category prediction model. Users upload résumés, search jobs, and receive skill recommendations. Employers post jobs and view candidate matches.</p>
+        <p><span class="label">Outcome:</span> Evaluated with precision, recall, and F1-score. Reported a 19% matching accuracy improvement in my undergraduate thesis.</p>
+        <p class="gained"><span class="label">What I gained:</span> Skills in NLP pipelines, model evaluation, and deploying a Streamlit app. <br><span class="label">Lesson:</span> Model accuracy only matters if the output helps real users, so I tested the recommendations with the end user in mind.</p>
+        <div class="links">
+          <a href="https://resume-job-match-67wsztxnsxfyvmgerproxw.streamlit.app/" target="_blank">Live app ↗</a>
+          <a href="https://github.com/SophiaKevwe/AI-RESUME-JOB-MATCH-USING-NLP" target="_blank">GitHub ↗</a>
         </div>
-        <div class="projects-container">
-            <!-- Project 1: AI-Powered Job-Match and Skill Gap Analysis Web Platform -->
-            <div class="project" data-skills="python nlp ai sql excel data-cleaning">
-                <img src="Images/project1.png" alt="Project Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://resume-job-match-67wsztxnsxfyvmgerproxw.streamlit.app/" target="_blank">
-                            AI-Powered Job-Match and Skill Gap Analysis Web Platform
-                        </a>
-                    </h3>
-                    <p>
-                        <a href="https://github.com/SophiaKevwe/AI-RESUME-JOB-MATCH-USING-NLP" target="_blank" class="btn">
-                            
-                            Visit GitHub Repo
-                        </a>
-                    </p>
-                    <p>
-                        This platform is designed to enhance job matching and identify skill gaps using AI and machine learning. It integrates tools to analyze résumés and job descriptions, predicting job categories and matching candidates to suitable roles.
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Python, MySQL, Streamlit, Jupyter Notebook, GitHub.<br>
-                        - <strong>Core Functionality:</strong> The platform employs AI and NLP techniques, such as text classification with LinearSVC, job category prediction model, document embedding using Doc2Vec, data preprocessing, tokenization, feature extraction, data cleaning, and visualization.<br>
-                        - <strong>Evaluation Metrics:</strong> Precision, recall, and F1-score to assess model performance.<br>
-                        - <strong>User Interaction:</strong> Candidates can upload résumés, search for jobs, and receive skill enhancement recommendations. Employers can post jobs and view candidate matches.
-                    </p>
-                    <p>
-                        <strong>Results:</strong> The platform effectively matches candidates with relevant job opportunities, helping both job seekers and employers streamline their recruitment processes.
-                    </p>
-                </div>
-            </div>
+      </div>
+    </article>
 
-            <div class="project" data-skills="python chatbot ai excel data-cleaning">
-                <img src="Images/bcg_genai.jpeg" alt="BCG GenAI Job Simulation Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://github.com/SophiaKevwe/BCG-GenAI-Job-Simulation" target="_blank">
-                            BCG GenAI Job Simulation
-                        </a>
-                    </h3>
-                    <p>
-                        Completed a job simulation involving AI-powered financial chatbot development for BCG's GenAI Consulting team.
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Jupyter Notebook, Python, pandas, Excel, Word.<br>
-                        - <strong>Core Functionality:</strong> Processed and analyzed financial data from 10-K and 10-Q reports using rule-based logic to create a user-friendly financial insights chatbot. Utilized pandas for data manipulation and Excel for data entry and organization.<br>
-                        - <strong>Communication:</strong> Documented and presented findings in a structured Word report, detailing the chatbot's functionality and its application for financial data interpretation.<br>
-                    </p>
-                    <p>
-                        <strong>Results:</strong> Developed a chatbot capable of delivering user-friendly financial insights, demonstrating expertise in data analysis, AI integration, and professional reporting.
-                    </p>
-                </div>
-            </div>
-
-            
-
-
-
-            
-            <div class="project" data-skills="excel data-visualization data-cleaning">
-                <img src="Images/accenture.jpeg" alt="Accenture Project Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://github.com/SophiaKevwe/Accenture-North-America-Data-Analytics-and-Visualization-Job-Simulation-Forage" target="_blank">
-                            Accenture North America Data Analytics and Visualization Job Simulation
-                        </a>
-                    </h3>
-                    <p>
-                        Completed a job simulation focused on analyzing datasets and providing actionable insights as a Data Analyst for a hypothetical social media client. 
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Excel, PowerPoint.<br>
-                        - <strong>Core Functionality:</strong> Processed, structured, and analyzed seven datasets to uncover content trends and support strategic decisions. Created PowerPoint decks and recorded video presentations to communicate findings effectively.<br>
-                        - <strong>Communication:</strong> Delivered actionable recommendations and presented insights to internal stakeholders, showcasing data-driven decision-making skills.<br>
-                    </p>
-                    <p>
-                        <strong>Results:</strong> Gained hands-on experience in data cleaning, trend analysis, and professional client communication, demonstrating strong analytical and presentation skills.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Project 3: PwC Switzerland Power BI Job Simulation -->
-            <div class="project" data-skills="data-visualization excel">
-                <img src="Images/pwc.png" alt="PwC Project Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://github.com/SophiaKevwe/PwC-Switzerland-Power-BI-Job-Simulation-Forage" target="_blank">
-                            PwC Switzerland Power BI Job Simulation
-                        </a>
-                    </h3>
-                    <p>
-                        Completed a job simulation where I enhanced my Power BI skills to better understand client needs in data visualization. Developed interactive dashboards that communicated KPIs effectively and provided actionable insights for decision-making.
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Power BI, Excel, Word.<br>
-                        - <strong>Core Functionality:</strong> Designed Power BI dashboards to display HR data, focusing on gender-related KPIs. Created reports that identified the root causes of gender balance issues at the executive level, driving data-driven decisions.<br>
-                        - <strong>Communication:</strong> Delivered valuable insights through concise, informative email communication with engagement partners, showcasing strong analytical problem-solving and reporting skills.<br>
-                    </p>
-                    <p>
-                        <strong>Results:</strong> The simulation demonstrated expertise in responding to client requests, delivering well-designed solutions, and improving data visualization outcomes.
-                    </p>
-                </div>
-            </div>
-
-    
-            <!-- Project 4: Kaggle -->
-            <div class="project" data-skills="python data-cleaning data-visualization">
-                <img src="Images/fifa.jpg" alt="Kaggle Project Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://www.kaggle.com/datasets/kevwesophia/fifa23-official-datasetclean-data/data">
-                            FIFA23 Official Dataset of Players Info (Kaggle) 
-                        </a>
-                    </h3>
-                    <p>
-                        Processed and refined the FIFA23 Official Dataset containing player data from 2017 to 2023. The cleaned dataset provides enhanced usability for programmers, analysts, and enthusiasts, ensuring better data integrity for various programs and research applications.
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Python, Pandas, Matplotlib, Seaborn, Kaggle, Excel.<br>
-                        - <strong>Core Functionality:</strong> Cleaned and preprocessed raw player data, handling missing values, inconsistent formats, and irrelevant records. Designed visualizations to showcase key insights, such as player demographics, performance metrics, and market trends. Published the cleaned dataset back on Kaggle for global access.<br>
-                        - <strong>Communication:</strong> Provided a detailed dataset description and context on Kaggle to help users understand its structure and potential applications, fostering collaboration within the data community.<br>
-                    </p>
-                    <p>
-                        <strong>Results:</strong> Delivered a comprehensive, ready-to-use dataset that enhanced data accessibility and usability, empowering the programming and analytics community to drive meaningful insights and innovative solutions.
-                    </p>
-                </div>
-            </div>
-            <!-- Project 5: Insurance Claim Prediction Model -->
-            <div class="project" data-skills="python ai data-cleaning data-visualization">
-                <img src="Images/project2.jpg" alt="Project Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://machine-learning-model-deployment-mcdnktmruqh8fogcgebuda.streamlit.app/" target="_blank">
-                            Insurance Claim Prediction Model
-                        </a>
-                    </h3>
-                    <p>
-                        <a href="https://github.com/SophiaKevwe/Machine-Learning-Model-DEPLOYMENT" target="_blank" class="btn">
-                            
-                            Visit GitHub Repo
-                        </a>
-                    </p>
-                    <p>
-                        This project aims to predict insurance claims based on various factors related to residential buildings. The dataset includes features such as the year of observation, period of insurance, building type, and geographical location.
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Python, XGBoost, Streamlit, Jupyter Notebook, GitHub.<br>
-                        - <strong>Core Functionality:</strong> Data analysis, cleaning, preprocessing, visualization (using Seaborn and Matplotlib), feature engineering, model development with XGBoost, cross-validation, and hyperparameter tuning.<br>
-                        - <strong>Evaluation Metric:</strong> ROC-AUC  to assess model performance.<br>
-                        - <strong>User Interaction:</strong> Users can input data through the Streamlit interface to predict potential insurance claims.
-                    </p>
-                    <p>
-                        <strong>Results:</strong> The model accurately predicts insurance claims, providing valuable insights for insurance companies and policyholders.
-                    </p>
-                </div>
-            </div>
-    
-            <!-- Project 6: Bank Account Ownership Prediction Model -->
-            <div class="project" data-skills="python ai data-cleaning data-visualization">
-                <img src="Images/machine-learning.jpeg" alt="Project Image">
-                <div class="project-description">
-                    <h3>
-                        <a href="https://machine-learning-model-deployment-mcdnktmruqh8fogcgebuda.streamlit.app/" target="_blank">
-                            Bank Account Ownership Prediction Model
-                        </a>
-                    </h3>
-                    <p>
-                        <a href="https://github.com/SophiaKevwe/Machine-Learning-Model-DEPLOYMENT" target="_blank" class="btn">
-                            
-                            Visit GitHub Repo
-                        </a>
-                    </p>
-                    <p>
-                        This project focuses on predicting bank account ownership based on demographic and socioeconomic factors. The dataset includes features like age, gender, education level, marital status, and cellphone access.
-                    </p>
-                    <p>
-                        - <strong>Languages & Tools:</strong> Python, XGBoost, Streamlit, Jupyter Notebook, GitHub.<br>
-                        - <strong>Core Functionality:</strong> Data analysis, cleaning, preprocessing, visualization (using Seaborn and Matplotlib), feature engineering, model development with XGBoost, cross-validation, and hyperparameter tuning.<br>
-                        - <strong>Evaluation Metrics:</strong> Accuracy and F1-score to assess model performance.<br>
-                        - <strong>User Interaction:</strong> Users can input data through the Streamlit interface to predict bank account ownership.
-                    </p>
-                    <p>
-                        <strong>Results:</strong> The model effectively predicts bank account ownership, helping financial institutions better understand and serve their target populations.
-                    </p>
-                </div>
-            </div>
+    <article class="project" data-skills="python sql viz">
+      <div class="placeholder">Screenshot: OrcaLink ERD or architecture figure (Images/orcalink.png)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Database Design</span></div>
+        <h3>OrcaLink: Southern Resident Killer Whale Sightings and Kinship Database</h3>
+        <p><span class="label">Objective:</span> Build a relational database to track killer whale sightings and family relationships for a conservation dataset.</p>
+        <p><span class="label">What I did:</span> Designed and implemented the sighting-side tables (DataSource, Location, Sighting), standardized column naming, and wrote Python import scripts that load CSV data into a shared SQLite database. Teammates Aung Htut and Bowen Zhang worked on the other tables.</p>
+        <p><span class="label">Outcome:</span> A working database with seven implemented tables, a documented system architecture (CSV → Python import → SQLite → Flask app → web interface), and a project README.</p>
+        <p class="gained"><span class="label">What I gained:</span> Relational schema design, team coordination through Git branches, and protecting shared data during imports. <br><span class="label">Lesson:</span> Agreeing on naming conventions early prevents rework later, and I learned to fix a script that deleted shared data instead of only updating it.</p>
+        <div class="links">
+          <a href="https://github.com/CSC501-OrcaLink/orcalink" target="_blank">GitHub ↗</a>
         </div>
-    </section>
+      </div>
+    </article>
 
-    <section id="work-experience">
-        <h2>Work Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <img src="Images/ncair.jpeg" alt="NCAIR Logo" class="timeline-icon">
-                    <h3>National Centre of Artificial Intelligence and Robotics (NCAIR), NITDA</h3>
-                    <p><strong>Data Science Intern</strong>, March – August 2023</p>    
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <img src="Images/SCIDaR.jpg" alt="SCIDaR Logo" class="timeline-icon">
-                    <h3>Solina Centre for International Development and Research (SCIDaR)</h3>
-                    <p><strong>Data Analyst Intern</strong>, February 2025 – December 2025</p>    
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-content">
-                    <img src="Images/SCIDaR.jpg" alt="SCIDaR Logo" class="timeline-icon">
-                    <h3>Solina Centre for International Development and Research (SCIDaR)</h3>
-                    <p><strong>Program Data Analyst</strong>, January 2026 – Present</p>    
-                </div>
-            </div>
+    <article class="project" data-skills="python ml nlp viz">
+      <div class="placeholder">Screenshot: BCG GenAI Chatbot (Images/bcg_genai.jpeg)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Chatbot</span><span class="tag">Excel</span></div>
+        <h3>BCG GenAI Job Simulation: Financial Insights Chatbot</h3>
+        <p><span class="label">Objective:</span> Build a chatbot that makes financial filings easier to interpret for everyday users.</p>
+        <p><span class="label">What I did:</span> Processed financial data from 10-K and 10-Q reports using pandas and rule-based logic, then built a chatbot that answers questions about the data. Organized the data in Excel and documented the design in a Word report.</p>
+        <p><span class="label">Outcome:</span> A user-friendly insights tool that turns financial data into plain-language answers.</p>
+        <p class="gained"><span class="label">What I gained:</span> Financial data analysis, rule-based chatbot design, and writing for a professional audience. <br><span class="label">Lesson:</span> Explaining how a tool works is as important as building it, so the Word report walks through every feature.</p>
+        <div class="links">
+          <a href="https://github.com/SophiaKevwe/BCG-GenAI-Job-Simulation" target="_blank">GitHub ↗</a>
         </div>
+      </div>
+    </article>
 
-    </section>
-
-
-
-    <section id="contact">
-        <h2>Info</h2>
-        <p>Feel free to contact and connect with me on my social media platforms!</p>
-        <p>Phone: +234-905-910-1267</p>
-        <p>Email: <a href="mailto:oghenekes73@gmail.com">oghenekes73@gmail.com</a></p>
-        
-        <div class="social-icons">
-            <a href="https://twitter.com/KaaySophia" target="_blank">
-                <img src="Images/x.png" alt="Twitter">
-            </a>
-            <a href="https://www.instagram.com/sophia_kaay" target="_blank">
-                <img src="Images/insta.jpeg" alt="Instagram">
-            </a>
-            <a href="https://www.linkedin.com/in/oghenekevwe-sophia-umukoro-632433229/" target="_blank">
-                <img src="Images/linkedin.png" alt="LinkedIn">
-            </a>
-            <a href="https://github.com/SophiaKevwe" target="_blank">
-                <img src="Images/github.png" alt="GitHub">
-            </a>
+    <article class="project" data-skills="excel viz">
+      <div class="placeholder">Screenshot: Accenture Analysis Deck (Images/accenture.jpeg)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Data Viz</span></div>
+        <h3>Accenture North America Data Analytics and Visualization Simulation</h3>
+        <p><span class="label">Objective:</span> Analyze social media data for a hypothetical client and recommend actions.</p>
+        <p><span class="label">What I did:</span> Cleaned and structured seven datasets, identified content trends, and built PowerPoint decks and recorded video presentations for internal stakeholders.</p>
+        <p><span class="label">Outcome:</span> Clear, data-backed recommendations and practice communicating findings to a non-technical audience.</p>
+        <p class="gained"><span class="label">What I gained:</span> Data cleaning at scale, trend analysis, and presenting to stakeholders. <br><span class="label">Lesson:</span> Recommendations land better when they're tied to one clear decision, not a list of findings.</p>
+        <div class="links">
+          <a href="https://github.com/SophiaKevwe/Accenture-North-America-Data-Analytics-and-Visualization-Job-Simulation-Forage" target="_blank">GitHub ↗</a>
         </div>
-    </section>
+      </div>
+    </article>
+
+    <article class="project" data-skills="viz excel">
+      <div class="placeholder">Screenshot: PwC Power BI Dashboard (Images/pwc.png)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">KPIs</span></div>
+        <h3>PwC Switzerland Power BI Job Simulation</h3>
+        <p><span class="label">Objective:</span> Show gender-balance KPIs for an HR dataset in a way executives can use.</p>
+        <p><span class="label">What I did:</span> Designed interactive Power BI dashboards, identified root causes of gender balance issues at the executive level, and sent concise insight emails to engagement partners.</p>
+        <p><span class="label">Outcome:</span> Dashboards that turned HR data into decisions, with a focus on client needs.</p>
+        <p class="gained"><span class="label">What I gained:</span> Dashboard design, KPI selection, and client-focused reporting. <br><span class="label">Lesson:</span> Executives need the KPI and the action side by side, so every dashboard answers "what should we do?"</p>
+        <div class="links">
+          <a href="https://github.com/SophiaKevwe/PwC-Switzerland-Power-BI-Job-Simulation-Forage" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-skills="python viz">
+      <div class="placeholder">Screenshot: FIFA23 Dataset Page (Images/fifa.jpg)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Kaggle</span></div>
+        <h3>FIFA23 Official Dataset of Player Info (Kaggle)</h3>
+        <p><span class="label">Objective:</span> Make a messy player dataset reliable for analysis and research.</p>
+        <p><span class="label">What I did:</span> Handled missing values, inconsistent formats, and irrelevant records. Created visualizations of demographics, performance, and market trends, then published the cleaned dataset with a detailed description.</p>
+        <p><span class="label">Outcome:</span> A ready-to-use public dataset for the analytics and programming community.</p>
+        <p class="gained"><span class="label">What I gained:</span> Data cleaning, documentation, and sharing work publicly. <br><span class="label">Lesson:</span> A dataset is only as useful as its description, so I wrote the context people need to use it correctly.</p>
+        <div class="links">
+          <a href="https://www.kaggle.com/datasets/kevwesophia/fifa23-official-datasetclean-data/data" target="_blank">Kaggle ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-skills="python ml viz">
+      <div class="placeholder">Screenshot: Insurance Claim Model App (Images/project2.jpg)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">ML</span><span class="tag">Streamlit</span></div>
+        <h3>Insurance Claim Prediction Model</h3>
+        <p><span class="label">Objective:</span> Predict insurance claims for residential buildings from policy and location features.</p>
+        <p><span class="label">What I did:</span> Cleaning, feature engineering, XGBoost model development, cross-validation, and hyperparameter tuning. Deployed as a Streamlit app where users enter data to get predictions.</p>
+        <p><span class="label">Outcome:</span> Evaluated with ROC-AUC. Built to give insurers and policyholders useful forecasts.</p>
+        <p class="gained"><span class="label">What I gained:</span> End-to-end ML: feature engineering, tuning, and deployment. <br><span class="label">Lesson:</span> Validating with cross-validation before tuning kept my results honest and easier to trust.</p>
+        <div class="links">
+          <a href="https://machine-learning-model-deployment-mcdnktmruqh8fogcgebuda.streamlit.app/" target="_blank">Live app ↗</a>
+          <a href="https://github.com/SophiaKevwe/Machine-Learning-Model-DEPLOYMENT" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" data-skills="python ml viz">
+      <div class="placeholder">Screenshot: Bank Account Model App (Images/machine-learning.jpeg)</div>
+      <div class="project-body">
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">ML</span><span class="tag">Streamlit</span></div>
+        <h3>Bank Account Ownership Prediction Model</h3>
+        <p><span class="label">Objective:</span> Predict bank account ownership from demographic and socioeconomic factors to help institutions reach underserved groups.</p>
+        <p><span class="label">What I did:</span> Modeled age, gender, education, marital status, and cellphone access with XGBoost, plus cross-validation and tuning. Deployed as an interactive Streamlit tool.</p>
+        <p><span class="label">Outcome:</span> Evaluated with accuracy and F1-score. Helps financial institutions understand and serve their target populations.</p>
+        <p class="gained"><span class="label">What I gained:</span> Working with socioeconomic data and choosing metrics for imbalanced outcomes. <br><span class="label">Lesson:</span> Accuracy alone can hide weak performance, so I checked F1-score too.</p>
+        <div class="links">
+          <a href="https://machine-learning-model-deployment-mcdnktmruqh8fogcgebuda.streamlit.app/" target="_blank">Live app ↗</a>
+          <a href="https://github.com/SophiaKevwe/Machine-Learning-Model-DEPLOYMENT" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="artifacts">
+  <h2>Artifacts</h2>
+  <p class="section-intro">Evidence of my work: reports, recognition, and presentations.</p>
+  <div class="artifact-grid">
+    <div class="artifact">
+      <div class="media">Screenshot: NCAIR Intern Spotlight post (Images/spotlight.png)</div>
+      <div class="info">
+        <h3>Intern Spotlight of the Month</h3>
+        <p>Recognition post from NCAIR, NITDA, August 2023.</p>
+      </div>
+    </div>
+    <div class="artifact">
+      <div class="media">Thesis cover page (Images/thesis-cover.png)</div>
+      <div class="info">
+        <h3>Undergraduate Thesis (74 pages)</h3>
+        <p>NLP job-match and skill-gap platform built on 35,000+ résumés. <a href="reports/thesis.pdf" target="_blank">Read the report ↗</a></p>
+      </div>
+    </div>
+    <div class="artifact">
+      <div class="media">Slide preview: JAR presentation (Images/jar-slides.png)</div>
+      <div class="info">
+        <h3>Nigeria Joint Annual Review (JAR) Presentation</h3>
+        <p>MAMI program slides I helped develop, presented at the 2025 review.</p>
+      </div>
+    </div>
+    <div class="artifact">
+      <div class="media">Photo: Kaggle competition certificate or award (Images/kaggle-3rd-place.png)</div>
+      <div class="info">
+        <h3>3rd Place, NITDA AI Kaggle Competition 2023</h3>
+        <p>Placed third in the NITDA AI Kaggle competition with a bank creditworthiness prediction model, during my internship at NCAIR, NITDA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection" class="reflection">
+  <h2>Reflection & what I've learned</h2>
+  <p class="section-intro">Looking back on the experiences that shaped me, and what I'd do differently.</p>
+  <div class="reflect-grid">
+    <div class="reflect-card">
+      <h3>Data needs context</h3>
+      <p>Working on health-program data taught me that a model can be accurate and still be wrong for the people it affects. I now ask who collected the data, what's missing, and who might be left out before I trust a result.</p>
+    </div>
+    <div class="reflect-card">
+      <h3>Clear communication is a skill</h3>
+      <p>The simulations and stakeholder presentations showed me that a strong analysis can still fail if it's not explained well. I now lead with the decision, then support it with evidence.</p>
+    </div>
+    <div class="reflect-card">
+      <h3>Team workflows matter</h3>
+      <p>On OrcaLink, I learned to agree on naming conventions, keep branches separate, and protect shared databases from accidental overwrites. Small process choices made the project easier to finish.</p>
+    </div>
+    <div class="reflect-card">
+      <h3>Where I'm going next</h3>
+      <p>My goal is a junior data science role on a team with a strong mentor, then growing into leading a team and working directly with clients. I want to build skills in data pipelines, Flask, and testing as I continue.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt contact">
+  <h2>Let's connect</h2>
+  <p class="section-intro">Open to conversations about data science, machine learning, and meaningful analytics work.</p>
+  <p><strong>Email:</strong> <a href="mailto:oghenekes73@gmail.com">oghenekes73@gmail.com</a></p>
+  <div class="contact-grid">
+    <a href="https://www.linkedin.com/in/oghenekevwe-sophia-umukoro-632433229/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/SophiaKevwe" target="_blank">GitHub</a>
+    <a href="https://www.kaggle.com/kevwesophia" target="_blank">Kaggle</a>
+    <a href="https://www.instagram.com/sophia_kaay" target="_blank">Instagram</a>
+    <a href="https://twitter.com/KaaySophia" target="_blank">X</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Oghenekevwe Sophia Umukoro · Built as an ePortfolio
+</footer>
+
+<script>
+  // Project filter
+  const buttons = document.querySelectorAll('.filters button');
+  const projects = document.querySelectorAll('.project');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      projects.forEach(p => {
+        const skills = p.dataset.skills.split(' ');
+        p.classList.toggle('hidden', f !== 'all' && !skills.includes(f));
+      });
+    });
+  });
+
+  // Project popup
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.innerHTML = '<div class="modal-box" role="dialog" aria-modal="true"><button class="modal-close" aria-label="Close">×</button><div class="modal-content"></div></div>';
+  document.body.appendChild(modal);
+  const modalContent = modal.querySelector('.modal-content');
+
+  function openModal(project) {
+    modalContent.innerHTML = '';
+    const copy = project.cloneNode(true);
+    copy.classList.remove('hidden', 'reveal', 'in');
+    modalContent.appendChild(copy);
+    modal.classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+  }
+  projects.forEach(p => p.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    openModal(p);
+  }));
+  modal.querySelector('.modal-close').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Dark mode
+  const themeBtn = document.getElementById('theme-toggle');
+  function applyTheme(dark) {
+    document.body.classList.toggle('dark', dark);
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  applyTheme(saved === 'dark');
+  themeBtn.addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark');
+    applyTheme(dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  // Typing effect
+  const words = ['Data Scientist', 'Machine Learning Builder', 'Program Data Analyst', 'Problem Solver'];
+  const typedEl = document.getElementById('typed-word');
+  let w = 0, c = 0, deleting = false;
+  function type() {
+    const word = words[w];
+    typedEl.textContent = deleting ? word.slice(0, --c) : word.slice(0, ++c);
+    let delay = deleting ? 50 : 110;
+    if (!deleting && c === word.length) { delay = 1600; deleting = true; }
+    else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 400; }
+    setTimeout(type, delay);
+  }
+  type();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('section, .card, .project, .tl-item, .artifact, .reflect-card, .stat');
+  revealEls.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Expandable timeline
+  document.querySelectorAll('.tl-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+</script>
 </body>
 </html>
