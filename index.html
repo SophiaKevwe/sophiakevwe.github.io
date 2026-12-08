@@ -92,6 +92,7 @@
   .project { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; cursor: pointer; }
   .project:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,0.08); }
   .project.hidden { display: none; }
+  .project-img { width: 100%; height: 180px; object-fit: cover; }
   .placeholder { height: 180px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--plum), var(--ink)); color: var(--paper); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; text-align: center; padding: 10px; }
   .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
   .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -123,6 +124,7 @@
   .artifact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
   .artifact { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
   .artifact .media { height: 170px; background: #f3e9ef; display: flex; align-items: center; justify-content: center; color: var(--plum-dark); font-size: 0.85rem; text-align: center; padding: 12px; }
+  .artifact .media img { width: 100%; height: 170px; object-fit: cover; }
   .artifact .info { padding: 18px 20px; }
   .artifact h3 { font-size: 1.05rem; margin-bottom: 6px; }
   .artifact p { color: var(--muted); font-size: 0.9rem; }
@@ -281,7 +283,7 @@
   <div class="project-grid">
 
     <article class="project" data-skills="python ml nlp sql viz">
-      <div class="placeholder">Screenshot: Job-Match Platform (Images/project1.png)</div>
+      <img src="Images/project1.png" alt="Screenshot of the AI-Powered Job-Match and Skill Gap Analysis platform" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">ML</span><span class="tag">SQL</span></div>
         <h3>AI-Powered Job-Match and Skill Gap Analysis Platform</h3>
@@ -297,7 +299,7 @@
     </article>
 
     <article class="project" data-skills="python sql viz">
-      <div class="placeholder">Screenshot: OrcaLink ERD or architecture figure (Images/orcalink.png)</div>
+      <img src="Images/orcalink.png" alt="OrcaLink database entity relationship diagram" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Database Design</span></div>
         <h3>OrcaLink: Southern Resident Killer Whale Sightings and Kinship Database</h3>
@@ -312,7 +314,7 @@
     </article>
 
     <article class="project" data-skills="python ml nlp viz">
-      <div class="placeholder">Screenshot: BCG GenAI Chatbot (Images/bcg_genai.jpeg)</div>
+      <img src="Images/bcg_genai.jpeg" alt="BCG GenAI financial insights chatbot" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Chatbot</span><span class="tag">Excel</span></div>
         <h3>BCG GenAI Job Simulation: Financial Insights Chatbot</h3>
@@ -327,7 +329,7 @@
     </article>
 
     <article class="project" data-skills="excel viz">
-      <div class="placeholder">Screenshot: Accenture Analysis Deck (Images/accenture.jpeg)</div>
+      <img src="Images/accenture.jpeg" alt="Accenture social media analysis deck" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">Data Viz</span></div>
         <h3>Accenture North America Data Analytics and Visualization Simulation</h3>
@@ -342,7 +344,7 @@
     </article>
 
     <article class="project" data-skills="viz excel">
-      <div class="placeholder">Screenshot: PwC Power BI Dashboard (Images/pwc.png)</div>
+      <img src="Images/pwc.png" alt="PwC Switzerland Power BI dashboard" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">KPIs</span></div>
         <h3>PwC Switzerland Power BI Job Simulation</h3>
@@ -357,7 +359,7 @@
     </article>
 
     <article class="project" data-skills="python viz">
-      <div class="placeholder">Screenshot: FIFA23 Dataset Page (Images/fifa.jpg)</div>
+      <img src="Images/fifa.jpg" alt="FIFA23 player dataset on Kaggle" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Kaggle</span></div>
         <h3>FIFA23 Official Dataset of Player Info (Kaggle)</h3>
@@ -372,7 +374,7 @@
     </article>
 
     <article class="project" data-skills="python ml viz">
-      <div class="placeholder">Screenshot: Insurance Claim Model App (Images/project2.jpg)</div>
+      <img src="Images/project2.jpg" alt="Insurance claim prediction Streamlit app" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">ML</span><span class="tag">Streamlit</span></div>
         <h3>Insurance Claim Prediction Model</h3>
@@ -388,7 +390,7 @@
     </article>
 
     <article class="project" data-skills="python ml viz">
-      <div class="placeholder">Screenshot: Bank Account Model App (Images/machine-learning.jpeg)</div>
+      <img src="Images/machine-learning.jpeg" alt="Bank account ownership prediction Streamlit app" class="project-img">
       <div class="project-body">
         <div class="tag-row"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">ML</span><span class="tag">Streamlit</span></div>
         <h3>Bank Account Ownership Prediction Model</h3>
@@ -411,28 +413,28 @@
   <p class="section-intro">Evidence of my work: reports, recognition, and presentations.</p>
   <div class="artifact-grid">
     <div class="artifact">
-      <div class="media">Photo: Kaggle competition certificate or award (Images/kaggle-3rd-place.png)</div>
+      <div class="media"><img src="Images/kaggle-3rd-place.png" alt="Kaggle 3rd place certificate, NITDA AI competition 2023"></div>
       <div class="info">
         <h3>3rd Place, NITDA AI Kaggle Competition 2023</h3>
         <p>Placed third in the NITDA AI Kaggle competition with a bank creditworthiness prediction model, during my internship at NCAIR, NITDA.</p>
       </div>
     </div>
     <div class="artifact">
-      <div class="media">Slide preview: JAR presentation (Images/jar-slides.png)</div>
+      <div class="media"><img src="Images/jar-slides.png" alt="Slides from the Nigeria Joint Annual Review presentation"></div>
       <div class="info">
         <h3>Nigeria Joint Annual Review (JAR) Presentation</h3>
         <p>MAMI program slides I helped develop, presented at the 2025 review.</p>
       </div>
     </div>
     <div class="artifact">
-      <div class="media">Screenshot: NCAIR Intern Spotlight post (Images/spotlight.png)</div>
+      <div class="media"><img src="Images/spotlight.png" alt="NCAIR Intern Spotlight post recognizing August 2023 intern of the month"></div>
       <div class="info">
         <h3>Intern Spotlight of the Month</h3>
         <p>Recognized as the top intern for August 2023 at National Centre of Artificial Intelligence and Robotics (NCAIR).</p>
       </div>
     </div>
     <div class="artifact">
-      <div class="media">Thesis cover page (Images/thesis-cover.png)</div>
+      <div class="media"><img src="Images/thesis-cover.png" alt="Cover page of undergraduate thesis"></div>
       <div class="info">
         <h3>Undergraduate Thesis (74 pages)</h3>
         <p>NLP job-match and skill-gap platform built on 35,000+ résumés. <a href="reports/thesis.pdf" target="_blank">Read the report ↗</a></p>
