@@ -161,6 +161,29 @@
     .stat { border-right: none; border-bottom: 1px solid var(--line); }
     nav ul { gap: 14px; }
   }
+    /* Project cards: show a short preview with ellipsis */
+  .project-grid .project p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .project-grid .project .project-body::after {
+    content: "Click to read more →";
+    margin-top: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--plum);
+    letter-spacing: 0.04em;
+  }
+
+  /* Popup: show the full text */
+  .modal-box .project p {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+  .modal-box .project .project-body::after { display: none; }
 </style>
 </head>
 <body>
